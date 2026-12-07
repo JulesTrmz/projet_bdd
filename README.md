@@ -86,7 +86,9 @@ projet/
 │   ├── dashboard.js               # Tableaux de bord élève, prof et admin
 │   ├── schedule.js                # Emploi du temps et planification de séances
 │   └── grades.js                  # Bulletins et saisie de notes
-└── rapport/
-    ├── Rapport_Projet_BDD2_THE_ENT.docx # Rapport au format Word
-    └── Rapport_Projet_BDD2_THE_ENT.pdf  # Export PDF depuis Word
+├── rapport/
+│   ├── Rapport_Projet_BDD2_THE_ENT.docx # Rapport au format Word
+│   └── Rapport_Projet_BDD2_THE_ENT.pdf  # Export PDF depuis Word
+└── video/
+    └── Demo_THE_ENT.mp4                 # Vidéo de démonstration (9 min 34)
 ```
