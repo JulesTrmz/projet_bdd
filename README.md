@@ -1,5 +1,8 @@
 # THE_ENT — Projet Bases de Données Avancées (BDD2)
 
+- **Auteur :** Jules Termoz (EFREI Paris Panthéon-Assas Université — ING1)
+- **Dépôt GitHub (incluant la vidéo de démonstration `video/Demo_THE_ENT.mp4`) :** https://github.com/JulesTrmz/projet_bdd
+
 Plateforme ENT multi-écoles (**THE_EFREI** et **THE_INSTITUTE**) avec base de données **PostgreSQL** sécurisée (vues, vue matérialisée, fonctions, procédures, triggers, rôles au moindre privilège, Row-Level Security) et application web reliée via une couche **DAO** en requêtes paramétrées.
 
 > *Note (conformément aux consignes du sujet) : l'interface applicative web et une partie de l'intégration serveur ont été développées avec l'assistance d'une IA.*
