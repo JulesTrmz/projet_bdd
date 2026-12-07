@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="efrei">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE_EFREI - Emploi du Temps</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="theme-efrei">
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="school-logo-badge">🎓</div>
+      <div class="brand-text-block">
+        <span class="brand-title"><span class="the-prefix">THE</span>_EFREI</span>
+        <span class="brand-subtitle">Efrei Paris Panthéon-Assas Université</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="accueil-eleve.html" id="navHomeLink" class="nav-link">🏠 Accueil</a></li>
+      <li><a href="emploi-du-temps.html" class="nav-link active">📅 Emploi du Temps</a></li>
+      <li><a href="bulletin.html" class="nav-link">📊 Bulletin &amp; Notes</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="user-profile-badge">
+        <div class="user-avatar" id="headerUserAvatar">👤</div>
+        <div class="user-meta">
+          <span class="user-name" id="headerUserName">Chargement...</span>
+          <span class="user-role-tag" id="headerUserRole">Rôle</span>
+        </div>
+      </div>
+      <button type="button" id="btnLogout" class="btn btn-outline btn-sm">Déconnexion</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Emploi du Temps Hebdomadaire</h1>
+        <p class="page-header-desc">Consultation de votre planning par semaine et par groupe.</p>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span id="scheduleCountBadge" class="badge-tag" style="padding:7px 12px;">Chargement...</span>
+        <button id="openAddCourseModal" class="btn btn-primary" style="display:none;">➕ Planifier une Séance</button>
+      </div>
+    </div>
+
+    <div class="schedule-controls">
+      <div class="schedule-filter-group">
+        <label for="scheduleClassFilter" style="font-weight:600; font-size:0.86rem; color:var(--primary);">Affichage :</label>
+        <select id="scheduleClassFilter" class="form-select" style="min-width:240px;"></select>
+      </div>
+
+      <div class="week-nav">
+        <button type="button" id="prevWeekBtn" class="btn btn-outline btn-sm">◀</button>
+        <select id="scheduleWeekFilter" class="form-select"></select>
+        <button type="button" id="nextWeekBtn" class="btn btn-outline btn-sm">▶</button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="schedule-grid-table">
+        <thead>
+          <tr>
+            <th class="schedule-header-col">Lundi <span class="day-date" id="day-date-1"></span></th>
+            <th class="schedule-header-col">Mardi <span class="day-date" id="day-date-2"></span></th>
+            <th class="schedule-header-col">Mercredi <span class="day-date" id="day-date-3"></span></th>
+            <th class="schedule-header-col">Jeudi <span class="day-date" id="day-date-4"></span></th>
+            <th class="schedule-header-col">Vendredi <span class="day-date" id="day-date-5"></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="day-col-1" class="schedule-day-column"></td>
+            <td id="day-col-2" class="schedule-day-column"></td>
+            <td id="day-col-3" class="schedule-day-column"></td>
+            <td id="day-col-4" class="schedule-day-column"></td>
+            <td id="day-col-5" class="schedule-day-column"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="courseModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Planifier une Séance</h3>
+        <button type="button" class="modal-close-btn close-modal">&times;</button>
+      </div>
+      <form id="courseForm">
+        <div class="modal-body">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="modalGroupeSelect">Groupe / Spécialité</label>
+              <select name="idGroupe" id="modalGroupeSelect" class="form-select" style="width:100%;" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalTypeSelect">Type de séance</label>
+              <select name="typeSeance" id="modalTypeSelect" class="form-select" style="width:100%;" required>
+                <option value="cm">CM</option>
+                <option value="td">TD</option>
+                <option value="tp">TP</option>
+                <option value="conference">Conférence</option>
+                <option value="examen">Examen</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modalCoursSelect">Cours</label>
+            <select name="idCours" id="modalCoursSelect" class="form-select" style="width:100%;" required></select>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label class="form-label" for="modalProfSelect">Enseignant</label>
+              <select name="idUtilisateur" id="modalProfSelect" class="form-select" style="width:100%;" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalSalleSelect">Salle</label>
+              <select name="idSalle" id="modalSalleSelect" class="form-select" style="width:100%;" required></select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+            <div class="form-group">
+              <label class="form-label" for="modalDateSeance">Date</label>
+              <input type="date" id="modalDateSeance" name="dateSeance" class="form-input" style="width:100%;" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalDebut">Début</label>
+              <input type="time" id="modalDebut" name="heureDebut" value="08:30" class="form-input" style="width:100%;" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalFin">Fin</label>
+              <input type="time" id="modalFin" name="heureFin" value="11:30" class="form-input" style="width:100%;" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal">Annuler</button>
+          <button type="submit" class="btn btn-primary">Planifier la Séance</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div>THE_EFREI · Efrei Paris Panthéon-Assas Université</div>
+      <div><a href="../index.html">Portail THE_ENT</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/schedule.js"></script>
+</body>
+</html>

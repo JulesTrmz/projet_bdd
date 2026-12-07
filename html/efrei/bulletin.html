@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="efrei">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE_EFREI - Bulletin &amp; Registre des Notes</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="theme-efrei">
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="school-logo-badge">🎓</div>
+      <div class="brand-text-block">
+        <span class="brand-title"><span class="the-prefix">THE</span>_EFREI</span>
+        <span class="brand-subtitle">Efrei Paris Panthéon-Assas Université</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="accueil-eleve.html" id="navHomeLink" class="nav-link">🏠 Accueil</a></li>
+      <li><a href="emploi-du-temps.html" class="nav-link">📅 Emploi du Temps</a></li>
+      <li><a href="bulletin.html" class="nav-link active">📊 Bulletin &amp; Notes</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="user-profile-badge">
+        <div class="user-avatar" id="headerUserAvatar">👤</div>
+        <div class="user-meta">
+          <span class="user-name" id="headerUserName">Chargement...</span>
+          <span class="user-role-tag" id="headerUserRole">Rôle</span>
+        </div>
+      </div>
+      <button type="button" id="btnLogout" class="btn btn-outline btn-sm">Déconnexion</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Registre Académique &amp; Bulletin</h1>
+        <p class="page-header-desc">Consultation des évaluations, coefficients et moyennes pondérées.</p>
+      </div>
+      <button id="openAddGradeModal" class="btn btn-primary" style="display:none;">➕ Saisir / Modifier une Note</button>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card stat-widget">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-content">
+          <span class="stat-value" id="statAverage">-- / 20</span>
+          <span class="stat-label">Moyenne Pondérée</span>
+          <span class="stat-sub">Coefficients pris en compte</span>
+        </div>
+      </div>
+
+      <div class="card stat-widget">
+        <div class="stat-icon">📝</div>
+        <div class="stat-content">
+          <span class="stat-value" id="statCount">0</span>
+          <span class="stat-label">Notes Affichées</span>
+          <span class="stat-sub">Sélection active</span>
+        </div>
+      </div>
+
+      <div class="card stat-widget">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-content">
+          <span class="stat-value" id="statHighest">-- / 20</span>
+          <span class="stat-label">Meilleure Note</span>
+          <span class="stat-sub">Sur la sélection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="schedule-controls">
+      <div class="schedule-filter-group">
+        <div>
+          <label for="gradeClassFilter" style="font-size:0.78rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Groupe :</label>
+          <select id="gradeClassFilter" class="form-select" style="min-width:190px;"></select>
+        </div>
+        <div>
+          <label for="gradeSubjectFilter" style="font-size:0.78rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">Matière :</label>
+          <select id="gradeSubjectFilter" class="form-select" style="min-width:240px;"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Élève</th>
+            <th>Cours &amp; Évaluation</th>
+            <th>Coeff.</th>
+            <th>Note</th>
+            <th>Statut</th>
+            <th style="text-align:right;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="gradeTableBody">
+          <tr><td colspan="7" class="empty-state">Chargement du bulletin...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="gradeModal" class="modal-overlay">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Saisir une Note</h3>
+        <button type="button" class="modal-close-btn close-modal">&times;</button>
+      </div>
+      <form id="gradeForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="modalEleveSelect">Élève</label>
+            <select name="idUtilisateur" id="modalEleveSelect" class="form-select" style="width:100%;" required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modalEvaluationSelect">Évaluation</label>
+            <select name="idEvaluation" id="modalEvaluationSelect" class="form-select" style="width:100%;" required></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="modalValeurNote">Note (/20)</label>
+            <input type="number" id="modalValeurNote" name="valeurNote" step="0.25" class="form-input" style="width:100%; font-size:1.1rem; font-weight:700;" placeholder="16.50" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline close-modal">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer la Note</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div>THE_EFREI · Efrei Paris Panthéon-Assas Université</div>
+      <div><a href="../index.html">Portail THE_ENT</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/grades.js"></script>
+</body>
+</html>

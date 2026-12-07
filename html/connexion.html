@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE_ENT - Connexion</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .login-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at top right, rgba(var(--secondary-rgb), 0.12), transparent 55%), var(--bg-main);
+    }
+    .login-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 36px 34px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .login-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(var(--primary-rgb), 0.25);
+    }
+    .login-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.4px;
+    }
+    .login-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .login-error {
+      display: none;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      color: #991b1b;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .login-error.visible {
+      display: block;
+    }
+    .login-footer-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .login-footer-link a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .login-footer-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="school-logo-badge" id="navLogoBadge">🏛️</div>
+      <div class="brand-text-block">
+        <span class="brand-title" id="navBrandTitle"><span class="the-prefix">THE</span>_ENT</span>
+        <span class="brand-subtitle" id="navBrandSub">Authentification unifiée</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="btn btn-outline btn-sm">← Retour à la présentation</a>
+    </div>
+  </nav>
+
+  <main class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo" id="loginLogo">🔐</div>
+        <h1 class="login-title" id="loginTitle">Connexion à THE_ENT</h1>
+        <p class="login-subtitle">Accès unifié Élève, Professeur et Administrateur</p>
+      </div>
+
+      <div id="loginError" class="login-error"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="identifiant">ID Utilisateur (ou adresse email)</label>
+          <input
+            type="text"
+            id="identifiant"
+            name="identifiant"
+            class="form-input"
+            style="width:100%;"
+            placeholder="ex. 43, 3, 1 ou lucas.bernard@efrei.net"
+            autocomplete="username"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="motDePasse">Mot de passe</label>
+          <input
+            type="password"
+            id="motDePasse"
+            name="motDePasse"
+            class="form-input"
+            style="width:100%;"
+            placeholder="Votre mot de passe"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%; padding:11px; margin-top:6px;">
+          Se connecter
+        </button>
+      </form>
+
+      <div class="login-footer-link">
+        Besoin des comptes de démonstration ? <a href="index.html#demo-accounts">Voir les identifiants d'exemple</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div><strong>THE_ENT</strong> · Espace Numérique de Travail Multi-Écoles</div>
+      <div>Connexion sécurisée par rôle PostgreSQL</div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const ecoleParam = (params.get('ecole') || '').toLowerCase();
+
+      if (ecoleParam === 'efrei') {
+        document.documentElement.setAttribute('data-theme', 'efrei');
+        document.getElementById('navLogoBadge').textContent = '🎓';
+        document.getElementById('loginLogo').textContent = '🎓';
+        document.getElementById('navBrandTitle').innerHTML = '<span class="the-prefix">THE</span>_EFREI';
+        document.getElementById('loginTitle').textContent = 'Connexion à THE_EFREI';
+      } else if (ecoleParam === 'institute') {
+        document.documentElement.setAttribute('data-theme', 'institute');
+        document.getElementById('navLogoBadge').textContent = '🏛️';
+        document.getElementById('loginLogo').textContent = '🏛️';
+        document.getElementById('navBrandTitle').innerHTML = '<span class="the-prefix">THE</span>_INSTITUTE';
+        document.getElementById('loginTitle').textContent = 'Connexion à THE_INSTITUTE';
+      }
+
+      if (params.get('id')) {
+        document.getElementById('identifiant').value = params.get('id');
+      }
+
+      const form = document.getElementById('loginForm');
+      const errorBox = document.getElementById('loginError');
+      const submitBtn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorBox.classList.remove('visible');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Connexion en cours...';
+
+        const identifiant = document.getElementById('identifiant').value.trim();
+        const motDePasse = document.getElementById('motDePasse').value;
+
+        try {
+          const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifiant, motDePasse })
+          });
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            throw new Error(data.error || 'Échec de la connexion.');
+          }
+
+          localStorage.setItem('THE_ENT_SESSION', JSON.stringify({
+            userId: data.user.idUtilisateur,
+            role: data.user.role,
+            ecoleId: data.user.idEcole,
+            nom: data.user.nom,
+            prenom: data.user.prenom
+          }));
+
+          window.location.href = data.redirectUrl;
+        } catch (err) {
+          errorBox.textContent = err.message;
+          errorBox.classList.add('visible');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Se connecter';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="institute">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE_INSTITUTE - Espace Étudiant</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="theme-institute">
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="school-logo-badge">🏛️</div>
+      <div class="brand-text-block">
+        <span class="brand-title"><span class="the-prefix">THE</span>_INSTITUTE</span>
+        <span class="brand-subtitle">School of Advanced Science &amp; Leadership</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="accueil-eleve.html" class="nav-link active">🏠 Accueil</a></li>
+      <li><a href="emploi-du-temps.html" class="nav-link">📅 Mon Emploi du Temps</a></li>
+      <li><a href="bulletin.html" class="nav-link">📊 Mon Bulletin</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="user-profile-badge">
+        <div class="user-avatar" id="headerUserAvatar">👩‍🎓</div>
+        <div class="user-meta">
+          <span class="user-name" id="headerUserName">Chargement...</span>
+          <span class="user-role-tag" id="headerUserRole">Élève</span>
+        </div>
+      </div>
+      <button type="button" id="btnLogout" class="btn btn-outline btn-sm">Déconnexion</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Tableau de bord Étudiant</h1>
+        <p class="page-header-desc" id="welcomeDesc">Chargement de votre espace personnel...</p>
+      </div>
+      <span id="studentGroupsBadge" class="badge-tag" style="padding:7px 14px; font-size:0.82rem;">Groupes : ...</span>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card stat-widget">
+        <div class="stat-icon">📈</div>
+        <div class="stat-content">
+          <span class="stat-value" id="studentAvg">-- / 20</span>
+          <span class="stat-label">Moyenne Générale Pondérée</span>
+          <span class="stat-sub">Évaluations publiées</span>
+        </div>
+      </div>
+
+      <div class="card stat-widget">
+        <div class="stat-icon">📚</div>
+        <div class="stat-content">
+          <span class="stat-value" id="studentNotesCount">--</span>
+          <span class="stat-label">Notes Publiées</span>
+          <span class="stat-sub">Toutes matières confondues</span>
+        </div>
+      </div>
+
+      <div class="card stat-widget">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-content">
+          <span class="stat-value" style="font-size:1.1rem;" id="nextCourseTitle">Chargement...</span>
+          <span class="stat-label">Prochaine Séance</span>
+          <span class="stat-sub" id="nextCourseSub">Emploi du temps</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-two-cols">
+      <div class="card">
+        <div class="card-header-flex">
+          <h2 class="card-title">📅 Mes Prochaines Séances</h2>
+          <a href="emploi-du-temps.html" class="btn btn-outline btn-sm">EDT complet →</a>
+        </div>
+        <div id="studentNextCoursesList"><div class="empty-state">Chargement...</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-flex">
+          <h2 class="card-title">📊 Mes Dernières Notes</h2>
+          <a href="bulletin.html" class="btn btn-outline btn-sm">Bulletin complet →</a>
+        </div>
+        <div id="studentRecentNotesList" style="display:flex; flex-direction:column; gap:10px;"><div class="empty-state">Chargement...</div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div>THE_INSTITUTE · School of Advanced Science &amp; Leadership</div>
+      <div><a href="../index.html">Portail THE_ENT</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

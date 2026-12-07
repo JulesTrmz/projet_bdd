@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="institute">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE_INSTITUTE - Espace Professeur</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="theme-institute">
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="school-logo-badge">🏛️</div>
+      <div class="brand-text-block">
+        <span class="brand-title"><span class="the-prefix">THE</span>_INSTITUTE</span>
+        <span class="brand-subtitle">School of Advanced Science &amp; Leadership</span>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="accueil-prof.html" class="nav-link active">🏠 Accueil Faculté</a></li>
+      <li><a href="emploi-du-temps.html" class="nav-link">📅 Emploi du Temps</a></li>
+      <li><a href="bulletin.html" class="nav-link">📝 Carnet de Notes</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="user-profile-badge">
+        <div class="user-avatar" id="headerUserAvatar">👨‍🏫</div>
+        <div class="user-meta">
+          <span class="user-name" id="headerUserName">Chargement...</span>
+          <span class="user-role-tag" id="headerUserRole">Professeur</span>
+        </div>
+      </div>
+      <button type="button" id="btnLogout" class="btn btn-outline btn-sm">Déconnexion</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-header-title">Espace Pédagogique Enseignant</h1>
+        <p class="page-header-desc" id="welcomeDesc">Chargement de votre espace enseignant...</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="bulletin.html" class="btn btn-secondary">➕ Saisir une Note</a>
+        <a href="emploi-du-temps.html" class="btn btn-outline">📅 Mon Emploi du Temps</a>
+      </div>
+    </div>
+
+    <div class="grid-cards">
+      <div class="card stat-widget">
+        <div class="stat-icon">📅</div>
+        <div class="stat-content">
+          <span class="stat-value" id="profSeancesCount">--</span>
+          <span class="stat-label">Séances Programmées</span>
+          <span class="stat-sub">Emploi du temps</span>
+        </div>
+      </div>
+
+      <div class="card stat-widget">
+        <div class="stat-icon">📝</div>
+        <div class="stat-content">
+          <span class="stat-value" id="profNotesCount">--</span>
+          <span class="stat-label">Notes dans vos Matières</span>
+          <span class="stat-sub">Carnet de notes</span>
+        </div>
+      </div>
+
+      <div class="card stat-widget">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <span class="stat-value" id="profMoyenneMatiere">-- / 20</span>
+          <span class="stat-label">Moyenne Pondérée de vos Cours</span>
+          <span class="stat-sub">Évaluations saisies</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-two-cols">
+      <div class="card">
+        <div class="card-header-flex">
+          <h2 class="card-title">📅 Mes Prochains Cours</h2>
+          <a href="emploi-du-temps.html" class="btn btn-outline btn-sm">Planning complet →</a>
+        </div>
+        <div id="profCoursesList"><div class="empty-state">Chargement...</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-flex">
+          <h2 class="card-title">📝 Dernières Notes dans vos Matières</h2>
+          <a href="bulletin.html" class="btn btn-outline btn-sm">Ouvrir le carnet →</a>
+        </div>
+        <div id="profRecentNotesList" style="display:flex; flex-direction:column; gap:10px;"><div class="empty-state">Chargement...</div></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div>THE_INSTITUTE · School of Advanced Science &amp; Leadership</div>
+      <div><a href="../index.html">Portail THE_ENT</a></div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

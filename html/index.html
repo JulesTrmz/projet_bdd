@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE_ENT - Portail Multi-Écoles</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .hero-banner {
+      background: linear-gradient(135deg, #0b1220 0%, #1e293b 55%, #0f294a 100%);
+      color: #ffffff;
+      padding: 64px 28px;
+      text-align: center;
+      border-radius: var(--radius-lg);
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -45%;
+      right: -12%;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.28) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 5px 15px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .hero-title {
+      font-size: 2.65rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle {
+      max-width: 720px;
+      margin: 0 auto 28px auto;
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+    .schools-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 28px;
+      margin-bottom: 42px;
+    }
+    .school-card-portal {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .school-card-portal:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    .school-portal-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .color-swatches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 18px 0;
+    }
+    .color-swatch-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .demo-creds-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0 18px 0;
+    }
+    .demo-cred-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      font-size: 0.83rem;
+    }
+    .demo-cred-row code {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="school-logo-badge" style="background: linear-gradient(135deg, #1e293b, #3b82f6);">🏛️</div>
+      <div class="brand-text-block">
+        <span class="brand-title"><span class="the-prefix">THE</span>_ENT</span>
+        <span class="brand-subtitle">Espace Numérique de Travail Modulaire</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#demo-accounts" class="nav-link active">🏛️ Établissements</a></li>
+      <li><a href="#roles" class="nav-link">🛡️ Fonctionnalités</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+
+    <section class="hero-banner">
+      <span class="hero-tag">ENT MULTI-ÉTABLISSEMENTS · POSTGRESQL</span>
+      <h1 class="hero-title">L'ENT Nouvelle Génération<br><span>Personnalisé pour Chaque École</span></h1>
+      <p class="hero-subtitle">
+        THE_ENT offre à chaque établissement un espace numérique à son image (nom, logo, deux couleurs officielles) pour gérer l'emploi du temps, les groupes de spécialité et les bulletins de notes avec un cloisonnement strict par profil.
+      </p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="#demo-accounts" class="btn btn-primary" style="background:#3b82f6; padding:12px 26px; font-size:0.96rem;">🏛️ Choisir mon établissement</a>
+      </div>
+    </section>
+
+    <section id="demo-accounts">
+      <div class="page-header">
+        <div>
+          <h2 class="page-header-title">Établissements &amp; Identifiants d'exemple</h2>
+          <p class="page-header-desc">Choisissez votre établissement ci-dessous puis connectez-vous avec l'un des 3 logins d'exemple : la page de connexion reconnaît automatiquement votre profil (élève, professeur ou administrateur).</p>
+        </div>
+      </div>
+
+      <div id="schoolsGrid" class="schools-showcase">
+        <div class="card empty-state">Chargement des établissements depuis PostgreSQL...</div>
+      </div>
+    </section>
+
+    <section id="roles" class="card" style="padding:28px;">
+      <div class="card-header-flex">
+        <div>
+          <h2 class="card-title" style="font-size:1.28rem;">Trois profils, un cloisonnement strict</h2>
+          <p class="page-header-desc">Chaque connexion utilise son rôle PostgreSQL dédié (<code>role_eleve</code>, <code>role_prof</code>, <code>role_admin</code>) et la couche DAO (<code>dao/dao.js</code>).</p>
+        </div>
+      </div>
+
+      <div class="grid-cards" style="margin-bottom:0;">
+        <div class="card" style="border-left:4px solid #3b82f6; background:var(--bg-subtle);">
+          <div class="card-title">👨‍🎓 Espace Élève</div>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:8px;">
+            Consulte uniquement l'emploi du temps de ses groupes (classe et spécialités) ainsi que son bulletin personnel et sa moyenne pondérée.
+          </p>
+        </div>
+
+        <div class="card" style="border-left:4px solid #00b5e2; background:var(--bg-subtle);">
+          <div class="card-title">👨‍🏫 Espace Professeur</div>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:8px;">
+            Consulte son emploi du temps et celui de ses classes, et renseigne uniquement les notes des cours qu'il enseigne.
+          </p>
+        </div>
+
+        <div class="card" style="border-left:4px solid #0f172a; background:var(--bg-subtle);">
+          <div class="card-title">👩‍💼 Espace Administrateur</div>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-top:8px;">
+            Supervise l'ensemble de son établissement, planifie les séances sans conflit de salle et pilote les statistiques globales.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div><strong>THE_ENT</strong> · Plateforme ENT multi-écoles</div>
+      <div>PostgreSQL · Couche DAO · EFREI ING1</div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const grid = document.getElementById('schoolsGrid');
+      try {
+        const res = await fetch('/api/ecoles');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Connexion impossible');
+
+        grid.innerHTML = data.ecoles.map(ecole => {
+          const isEfrei = ecole.idEcole === 1;
+          const slug = isEfrei ? 'efrei' : 'institute';
+          const icon = isEfrei ? '🎓' : '🏛️';
+          const subtitle = isEfrei
+            ? 'Efrei Paris Panthéon-Assas Université'
+            : 'The Institute of Advanced Science & Leadership';
+
+          const examples = isEfrei
+            ? [
+                { role: '👨‍🎓 Élève (Lucas Bernard)', id: '43', pwd: 'hash_eleve_43' },
+                { role: '👨‍🏫 Professeur (Marc Valette)', id: '3', pwd: 'hash_prof_3' },
+                { role: '👩‍💼 Admin (Catherine Morel)', id: '1', pwd: 'hash_admin_efrei' }
+              ]
+            : [
+                { role: '👩‍🎓 Élève (Éléonore de Courcy)', id: '283', pwd: 'hash_eleve_283' },
+                { role: '👨‍🏫 Professeur (Arthur Sterling)', id: '23', pwd: 'hash_prof_23' },
+                { role: '👨‍💼 Admin (Richard Vance)', id: '2', pwd: 'hash_admin_institute' }
+              ];
+
+          return `
+            <article class="school-card-portal" style="border-top:6px solid ${ecole.couleurPrimaire};">
+              <div class="school-portal-logo" style="background:linear-gradient(135deg, ${ecole.couleurPrimaire}, ${ecole.couleurSecondaire});">
+                ${icon}
+              </div>
+              <h3 style="font-size:1.45rem; font-weight:800; color:${ecole.couleurPrimaire};">${ecole.nom.toUpperCase()}</h3>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-top:3px;">${subtitle}</p>
+
+              <div class="color-swatches">
+                <span class="color-swatch-pill">
+                  <span class="color-dot" style="background-color:${ecole.couleurPrimaire};"></span>
+                  ${ecole.couleurPrimaire}
+                </span>
+                <span class="color-swatch-pill">
+                  <span class="color-dot" style="background-color:${ecole.couleurSecondaire};"></span>
+                  ${ecole.couleurSecondaire}
+                </span>
+              </div>
+
+              <div style="font-weight:700; font-size:0.78rem; color:${ecole.couleurPrimaire}; text-transform:uppercase; letter-spacing:0.5px;">
+                3 logins d'exemple :
+              </div>
+
+              <div class="demo-creds-list">
+                ${examples.map(ex => `
+                  <div class="demo-cred-row">
+                    <div>
+                      <div style="font-weight:700;">${ex.role}</div>
+                      <div style="margin-top:4px; color:var(--text-muted);">
+                        ID : <code>${ex.id}</code> · MDP : <code>${ex.pwd}</code>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <a href="connexion.html?ecole=${slug}" class="btn btn-primary" style="background-color:${ecole.couleurPrimaire}; width:100%; margin-top:auto;">
+                🔐 Se connecter à ${ecole.nom.toUpperCase()}
+              </a>
+            </article>
+          `;
+        }).join('');
+      } catch (err) {
+        grid.innerHTML = `<div class="card empty-state" style="color:#b91c1c;">Impossible de joindre le serveur : ${err.message}. Lancez <code>node server.js</code> puis ouvrez <code>http://localhost:3000</code>.</div>`;
+      }
+    });
+  </script>
+</body>
+</html>
