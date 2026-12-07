@@ -73,7 +73,6 @@ projet/
 │   └── 07_tests.sql               # Requête complexe, EXPLAIN ANALYZE, scénarios de test procédures/triggers/RLS
 ├── looping/
 │   ├── Looping1.loo               # Fichier de modélisation Looping (MCD / MLD)
-│   ├── Looping1.lo1               # Sauvegarde Looping
 │   └── mld-looping.jpg            # Export image du MLD
 ├── html/
 │   ├── index.html                 # Portail central THE_ENT (présentation & logins d'exemple)
